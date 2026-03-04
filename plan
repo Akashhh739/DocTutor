@@ -1,0 +1,512 @@
+# AI PDF Teacher (NLP Project)
+
+An **AI tutor system** that reads a PDF, generates questions from it, evaluates student answers, and provides feedback.
+
+This project focuses on **NLP techniques + Retrieval Augmented Generation (RAG)** using a local LLM.
+
+---
+
+# Project Goals
+
+Build a system that:
+
+1. Reads a PDF document
+2. Understands its content
+3. Generates questions from the material
+4. Accepts student answers
+5. Evaluates correctness
+6. Provides explanations and feedback
+
+The system should run **locally using open-source models**.
+
+---
+
+# Key Features
+
+* PDF understanding
+* Question generation
+* Semantic answer evaluation
+* Retrieval Augmented Generation (RAG)
+* Local LLM inference
+* Vector search over documents
+
+Optional advanced features:
+
+* Adaptive question difficulty
+* Topic detection
+* Student progress tracking
+
+---
+
+# System Architecture
+
+```
+PDF
+ ↓
+Text Extraction
+ ↓
+Text Chunking
+ ↓
+Embedding Generation
+ ↓
+Vector Database
+ ↓
+Retriever
+ ↓
+LLM
+ ↓
+Question Generation
+ ↓
+Student Answer
+ ↓
+Semantic Similarity Evaluation
+ ↓
+Feedback
+```
+
+---
+
+# Tech Stack
+
+Language
+
+* Python 3.10+
+
+Framework
+
+* LlamaIndex
+
+LLM (local)
+
+* Mistral 7B
+* Llama 3 8B
+
+Embeddings
+
+* sentence-transformers
+* BGE-small
+
+Vector Database
+
+* FAISS
+
+NLP Libraries
+
+* spaCy
+* NLTK
+* KeyBERT
+
+PDF Parsing
+
+* PyMuPDF
+
+---
+
+# Hardware Requirements
+
+Minimum:
+
+* GPU: 8GB VRAM
+* RAM: 16GB
+* Disk: 10GB
+
+Recommended:
+
+* GPU: RTX 3080 (12GB VRAM)
+* RAM: 32GB
+
+---
+
+# Install Dependencies
+
+Create environment
+
+```
+python -m venv venv
+source venv/bin/activate
+```
+
+Install packages
+
+```
+pip install llama-index
+pip install llama-index-llms-ollama
+pip install sentence-transformers
+pip install faiss-cpu
+pip install pymupdf
+pip install keybert
+pip install spacy
+pip install nltk
+```
+
+Download spaCy model
+
+```
+python -m spacy download en_core_web_sm
+```
+
+---
+
+# Install Local LLM
+
+Install Ollama
+
+```
+brew install ollama
+```
+
+Run Ollama server
+
+```
+ollama serve
+```
+
+Download model
+
+```
+ollama pull mistral
+```
+
+Alternative models:
+
+```
+ollama pull llama3
+ollama pull phi3
+```
+
+---
+
+# Project Structure
+
+```
+ai-pdf-teacher/
+│
+├── data/
+│   └── book.pdf
+│
+├── src/
+│   ├── pdf_loader.py
+│   ├── text_processing.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── question_generator.py
+│   ├── answer_evaluator.py
+│   └── tutor_engine.py
+│
+├── models/
+│
+├── requirements.txt
+│
+└── main.py
+```
+
+---
+
+# Step 1 — Load PDF
+
+Extract text from PDF.
+
+Use:
+
+```
+PyMuPDF
+```
+
+Example task:
+
+* open PDF
+* extract page text
+* combine text
+
+Output:
+
+```
+raw_text
+```
+
+---
+
+# Step 2 — Text Processing
+
+Perform NLP preprocessing.
+
+Tasks:
+
+* sentence segmentation
+* paragraph splitting
+* stopword filtering
+* tokenization
+
+Libraries:
+
+```
+NLTK
+spaCy
+```
+
+Output:
+
+```
+clean_text_chunks
+```
+
+---
+
+# Step 3 — Chunking
+
+Split document into chunks for retrieval.
+
+Recommended:
+
+```
+chunk_size = 500 tokens
+overlap = 50
+```
+
+Reason:
+
+LLMs perform better with smaller context windows.
+
+---
+
+# Step 4 — Create Embeddings
+
+Generate vector embeddings for each chunk.
+
+Model:
+
+```
+sentence-transformers/all-MiniLM-L6-v2
+```
+
+Output:
+
+```
+vector_embeddings
+```
+
+---
+
+# Step 5 — Build Vector Database
+
+Store embeddings in FAISS.
+
+Purpose:
+
+Efficient semantic search over document chunks.
+
+Workflow:
+
+```
+text chunk → embedding → FAISS index
+```
+
+---
+
+# Step 6 — Retrieve Context
+
+When a question is asked:
+
+1. embed query
+2. search FAISS
+3. retrieve top-k chunks
+
+Example:
+
+```
+top_k = 3
+```
+
+Output:
+
+```
+relevant_context
+```
+
+---
+
+# Step 7 — Question Generation
+
+Generate questions using LLM.
+
+Prompt example:
+
+```
+You are a teacher.
+
+Based on the following document context,
+generate one conceptual question for a student.
+
+Context:
+{retrieved_text}
+```
+
+---
+
+# Step 8 — Student Answer
+
+User submits answer.
+
+Input:
+
+```
+student_answer
+```
+
+---
+
+# Step 9 — Evaluate Answer
+
+Compare student answer with document context.
+
+Technique:
+
+Semantic similarity.
+
+Model:
+
+```
+sentence-transformers
+```
+
+Process:
+
+```
+embedding(student_answer)
+embedding(reference_text)
+
+cosine_similarity
+```
+
+Score:
+
+```
+>0.8 correct
+0.5–0.8 partial
+<0.5 incorrect
+```
+
+---
+
+# Step 10 — Feedback Generation
+
+Use LLM to explain mistakes.
+
+Prompt:
+
+```
+The student answered the following question.
+
+Question:
+{question}
+
+Student Answer:
+{answer}
+
+Reference Context:
+{context}
+
+Evaluate correctness and explain clearly.
+```
+
+Output:
+
+* correctness score
+* explanation
+* improved answer
+
+---
+
+# Running the Project
+
+Start Ollama
+
+```
+ollama serve
+```
+
+Run main program
+
+```
+python main.py
+```
+
+Expected flow:
+
+```
+Load PDF
+↓
+Generate question
+↓
+User answers
+↓
+System evaluates
+↓
+Feedback provided
+```
+
+---
+
+# Future Improvements
+
+Adaptive tutoring:
+
+```
+correct answer → harder question
+wrong answer → easier explanation
+```
+
+Add:
+
+* MCQ generation
+* topic classification
+* learning progress tracking
+* web UI
+
+---
+
+# Key NLP Concepts Used
+
+* Text preprocessing
+* Sentence segmentation
+* Keyword extraction
+* Question generation
+* Embedding similarity
+* Retrieval Augmented Generation
+
+---
+
+# Project Timeline
+
+Prototype:
+
+```
+1–2 days
+```
+
+NLP version:
+
+```
+1–2 weeks
+```
+
+Advanced tutor:
+
+```
+3–4 weeks
+```
+
+---
+
+# Learning Outcomes
+
+This project demonstrates:
+
+* NLP pipeline design
+* LLM integration
+* RAG systems
+* semantic similarity
+* document understanding
+* AI tutoring systems
+
+---
