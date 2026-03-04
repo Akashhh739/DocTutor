@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Tutor</title>
+    <meta name="description" content="An AI-powered tutor that generates questions based on your PDFs and evaluates your understanding.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg glow-bg-1"></div>
+    <div class="glow-bg glow-bg-2"></div>
+    <div class="glow-bg glow-bg-3"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="gradient-text">✨ AI PDF Tutor</h1>
+            <p class="subtitle">Upload a learning material and test your knowledge</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="glass-panel active">
+            <h2>1. Upload PDF</h2>
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="pdf-upload" accept="application/pdf" hidden />
+                <label for="pdf-upload" class="upload-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <span>Choose a PDF file or drag it here</span>
+                </label>
+            </div>
+            <div id="upload-status" class="status-message"></div>
+            <button id="start-tutor-btn" class="primary-btn hidden">Start Tutoring Session</button>
+        </section>
+
+        <!-- Tutor Section -->
+        <section id="tutor-section" class="glass-panel hidden">
+            <div class="tutor-header">
+                <h2>2. Concept Check</h2>
+                <div class="ai-indicator">
+                    <span class="pulsing-dot"></span> AI is active
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div id="loading-question" class="skeleton-loader hidden">
+                    <div class="skeleton-text"></div>
+                    <div class="skeleton-text" style="width: 80%;"></div>
+                </div>
+                <h3 id="question-text" class="question-text"></h3>
+            </div>
+
+            <div class="answer-container">
+                <textarea id="student-answer" placeholder="Type your answer here..." rows="4"></textarea>
+                <button id="submit-answer-btn" class="primary-btn pulse-hover">Submit Answer</button>
+            </div>
+
+            <div id="evaluation-container" class="evaluation-panel hidden">
+                <h4 class="eval-title">Feedback</h4>
+                <div class="score-display">
+                    <svg class="circular-progress" viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="40"></circle>
+                        <circle class="progress" id="score-circle" cx="50" cy="50" r="40"></circle>
+                    </svg>
+                    <div class="score-value">
+                        <span id="score-text">0</span>%
+                    </div>
+                </div>
+                <div id="feedback-text" class="feedback-text"></div>
+                <button id="next-question-btn" class="secondary-btn">Ask Another Question</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
