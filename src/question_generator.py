@@ -1,8 +1,12 @@
+import os
+from dotenv import load_dotenv
 from llama_index.llms.openai import OpenAI
 from llama_index.core.llms import ChatMessage
 
+load_dotenv()
+
 # Default connection settings for LM Studio's Local Server
-LM_STUDIO_API_BASE = "http://localhost:1234/v1"
+LM_STUDIO_API_BASE = os.getenv("LM_STUDIO_API_BASE", "http://localhost:1234/v1")
 LM_STUDIO_API_KEY = "lm-studio" # API key is usually ignored by LM Studio
 
 def get_llm(temperature: float = 0.7) -> OpenAI:
